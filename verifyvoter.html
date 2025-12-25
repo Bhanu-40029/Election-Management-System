@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controller Dashboard Election Monitoring System</title>
+    <link rel="stylesheet" href="verifyvoter.css">
+</head>
+<body>
+
+<header>
+    <h1> Election Monitoring System - Controller Dashboard</h1>
+</header>
+
+<nav class="menu">
+    <ul>
+        <li><a href="controller.html" >Dashboard</a></li>
+        <li><a href="verifyvoter.html" class="active">Verify Voter</a></li>
+        <li><a href="updatebooth.html">Update Booth Status</a></li>
+        <li><a href="livevoterturnout.html">Live Voter Turnout</a></li>
+        <li><a href="pollingissue.html">Polling Day Issues</a></li>
+        <li><a href="login.html" class="logout">Logout</a></li>
+    </ul>
+</nav>
+<main class="main-content">
+
+    <h2>Verify Voter</h2>
+    <p class="info-text">
+        Search voter using Voter ID or Name and verify eligibility before voting.
+    </p>
+
+    <!-- Search Box -->
+    <div class="verify-box">
+        <input type="text" id="searchInput" placeholder="Enter Voter ID or Name">
+        <button onclick="searchVoter()">Search</button>
+    </div>
+
+    <!-- Voter Table -->
+    <table class="verify-table">
+        <thead>
+            <tr>
+                <th>Voter ID</th>
+                <th>Name</th>
+                <th>Booth No</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="voterTable">
+            <!-- Dynamic rows -->
+        </tbody>
+    </table>
+
+</main>
+<script>
+let voters = [
+    { id: "AP12345", name: "Ramesh Kumar", booth: "12", verified: false },
+    { id: "AP56789", name: "Sita Devi", booth: "12", verified: true },
+    { id: "AP99887", name: "Mahesh Rao", booth: "14", verified: false }
+];
+
+const tableBody = document.getElementById("voterTable");
+
+// Load initially
+renderTable(voters);
+
+function renderTable(list) {
+    tableBody.innerHTML = "";
+    list.forEach((v, index) => {
+        tableBody.innerHTML += `
+            <tr>
+                <td>${v.id}</td>
+                <td>${v.name}</td>
+                <td>${v.booth}</td>
+                <td class="${v.verified ? 'verified' : 'not-verified'}">
+                    ${v.verified ? 'Verified' : 'Not Verified'}
+                </td>
+                <td>
+                    <button class="verify-btn"
+                        onclick="verifyVoter(${index})"
+                        ${v.verified ? 'disabled' : ''}>
+                        Verify
+                    </button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+function verifyVoter(index) {
+    voters[index].verified = true;
+    alert("Voter verified successfully");
+    renderTable(voters);
+}
+
+function searchVoter() {
+    const value = document.getElementById("searchInput").value.toLowerCase();
+    const filtered = voters.filter(v =>
+        v.id.toLowerCase().includes(value) ||
+        v.name.toLowerCase().includes(value)
+    );
+    renderTable(filtered);
+}
+</script>

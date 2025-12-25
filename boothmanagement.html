@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Monitoring System</title>
+    <link rel="stylesheet" href="boothmanagement.css">
+</head>
+<body>
+
+<header>
+    <h1> Election Monitoring System - Admin Dashboard</h1>
+</header>
+
+<nav class="menu">
+    <ul>
+        <li><a href="admindash.html" >Dashboard</a></li>
+        <li><a href="votermanagement.html">Voter Management</a></li>
+        <li><a href="candidatemaagement.html">Candidate Management</a></li>
+        <li><a href="boothmanagement.html" class="active">Booth Management</a></li>
+        <li><a href="dataanalytics.html">Data Analytics</a></li>
+        <li><a href="electionresult.html">Election Results</a></li>
+        <li><a href="complaints.html">Complaints</a></li>
+        <li><a href="login.html" class="logout">Logout</a></li>
+    </ul>
+</nav>
+<!-- ================= BOOTH MANAGEMENT SECTION ================= -->
+<section id="boothManagement" class="booth-management">
+
+    <h2>Booth Management</h2>
+
+    <!-- Add Booth Form -->
+    <div class="bm-form">
+        <h3>Add New Booth</h3>
+        <form id="boothForm">
+            <input type="text" id="bmBoothNo" placeholder="Booth Number" required>
+            <input type="text" id="bmLocation" placeholder="Booth Location" required>
+            <input type="text" id="bmOfficer" placeholder="Officer Name" required>
+            <button type="submit">Add Booth</button>
+        </form>
+    </div>
+
+    <!-- Search -->
+    <input type="text" id="bmSearch" placeholder="Search by Booth No or Location">
+
+    <!-- Booth Table -->
+    <table class="bm-table">
+        <thead>
+            <tr>
+                <th>Booth No</th>
+                <th>Location</th>
+                <th>Officer</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="bmTableBody">
+            <!-- Dynamic rows -->
+        </tbody>
+    </table>
+
+</section>
+<script>
+let booths = [];
+
+const boothForm = document.getElementById("boothForm");
+const bmTableBody = document.getElementById("bmTableBody");
+const bmSearch = document.getElementById("bmSearch");
+
+boothForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const booth = {
+        boothNo: bmBoothNo.value,
+        location: bmLocation.value,
+        officer: bmOfficer.value
+    };
+
+    booths.push(booth);
+    renderBooths(booths);
+    boothForm.reset();
+});
+
+function renderBooths(list) {
+    bmTableBody.innerHTML = "";
+    list.forEach((b, index) => {
+        bmTableBody.innerHTML += `
+            <tr>
+                <td>${b.boothNo}</td>
+                <td>${b.location}</td>
+                <td>${b.officer}</td>
+                <td>
+                    <button class="bm-btn bm-edit" onclick="editBooth(${index})">Edit</button>
+                    <button class="bm-btn bm-delete" onclick="deleteBooth(${index})">Delete</button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+function deleteBooth(index) {
+    booths.splice(index, 1);
+    renderBooths(booths);
+}
+
+function editBooth(index) {
+    booths[index].boothNo = prompt("Edit Booth No", booths[index].boothNo);
+    booths[index].location = prompt("Edit Location", booths[index].location);
+    booths[index].officer = prompt("Edit Officer Name", booths[index].officer);
+    renderBooths(booths);
+}
+
+bmSearch.addEventListener("keyup", function() {
+    const value = this.value.toLowerCase();
+    const filtered = booths.filter(b =>
+        b.boothNo.toLowerCase().includes(value) ||
+        b.location.toLowerCase().includes(value)
+    );
+    renderBooths(filtered);
+});
+</script>
+<footer>
+    <p>© 2025 Government Election Monitoring System | Admin Panel</p>
+</footer>
+

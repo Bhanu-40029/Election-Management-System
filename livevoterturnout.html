@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Monitoring System</title>
+    <link rel="stylesheet" href="livevoterturnout.css">
+</head>
+<body>
+
+<header>
+    <h1> Election Monitoring System - Controller Dashboard</h1>
+</header>
+
+<nav class="menu">
+    <ul>
+        <li><a href="controller.html" class="active">Dashboard</a></li>
+        <li><a href="verifyvoter.html">Verify Voter</a></li>
+        <li><a href="updatebooth.html">Update Booth Status</a></li>
+        <li><a href="livevoterturnout.html">Live Voter Turnout</a></li>
+        <li><a href="pollingissue.html">Polling Day Issues</a></li>
+        <li><a href="login.html" class="logout">Logout</a></li>
+    </ul>
+</nav>
+<main class="main-content">
+
+    <h2>Live Voter Turnout</h2>
+    <p class="info-text">
+        Enter and monitor real-time voter turnout for assigned polling booths.
+    </p>
+
+    <!-- Turnout Entry Form -->
+    <form class="turnout-form" id="turnoutForm">
+        <input type="text" id="turnoutBooth" placeholder="Booth Number" required>
+        <input type="number" id="totalVoters" placeholder="Total Voters" required>
+        <input type="number" id="votedCount" placeholder="Votes Cast Till Now" required>
+        <button type="submit">Update Turnout</button>
+    </form>
+
+    <!-- Turnout Summary -->
+    <div class="turnout-summary">
+        <div class="t-card">
+            <h3>Total Voters</h3>
+            <p id="sumVoters">0</p>
+        </div>
+        <div class="t-card">
+            <h3>Total Votes Cast</h3>
+            <p id="sumVotes">0</p>
+        </div>
+        <div class="t-card">
+            <h3>Overall Turnout %</h3>
+            <p id="overallTurnout">0%</p>
+        </div>
+    </div>
+
+    <!-- Turnout Table -->
+    <table class="turnout-table">
+        <thead>
+            <tr>
+                <th>Booth No</th>
+                <th>Total Voters</th>
+                <th>Votes Cast</th>
+                <th>Turnout %</th>
+                <th>Last Updated</th>
+            </tr>
+        </thead>
+        <tbody id="turnoutTable">
+            <!-- Dynamic rows -->
+        </tbody>
+    </table>
+
+</main>
+<script>
+let turnoutData = [];
+
+const turnoutForm = document.getElementById("turnoutForm");
+const turnoutTable = document.getElementById("turnoutTable");
+
+turnoutForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const booth = turnoutBooth.value;
+    const total = parseInt(totalVoters.value);
+    const voted = parseInt(votedCount.value);
+    const time = new Date().toLocaleTimeString();
+
+    const turnoutPercent = ((voted / total) * 100).toFixed(2);
+
+    turnoutData.push({
+        booth,
+        total,
+        voted,
+        percent: turnoutPercent,
+        time
+    });
+
+    renderTurnout();
+    updateSummary();
+    turnoutForm.reset();
+});
+
+function renderTurnout() {
+    turnoutTable.innerHTML = "";
+    turnoutData.forEach(t => {
+        turnoutTable.innerHTML += `
+            <tr>
+                <td>${t.booth}</td>
+                <td>${t.total}</td>
+                <td>${t.voted}</td>
+                <td>${t.percent}%</td>
+                <td>${t.time}</td>
+            </tr>
+        `;
+    });
+}
+
+function updateSummary() {
+    let sumVoters = 0;
+    let sumVotes = 0;
+
+    turnoutData.forEach(t => {
+        sumVoters += t.total;
+        sumVotes += t.voted;
+    });
+
+    document.getElementById("sumVoters").innerText = sumVoters;
+    document.getElementById("sumVotes").innerText = sumVotes;
+
+    const overall = sumVoters === 0 ? 0 :
+        ((sumVotes / sumVoters) * 100).toFixed(2);
+
+    document.getElementById("overallTurnout").innerText = overall + "%";
+}
+</script>

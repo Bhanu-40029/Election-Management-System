@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Monitering System</title>
+    <link rel="stylesheet" href="voterlist.css">
+</head>
+<body>
+
+    <header>
+        <h1>Election Monitering System </h1>
+    </header>
+
+    <section class="search-section">
+        <input type="text" id="searchInput" placeholder="Search by Voter ID or Name">
+        <select id="boothFilter">
+            <option value="">Filter by Booth</option>
+            <option value="12">Booth 12</option>
+            <option value="14">Booth 14</option>
+            <option value="18">Booth 18</option>
+        </select>
+        <button class="btn" onclick="searchTable()">Search</button>
+    </section>
+
+    <section class="table-container">
+        <table id="voterTable">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Voter ID</th>
+                    <th>Name</th>
+                    <th>Booth No</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>AP12345</td>
+                    <td>Ramesh Kumar</td>
+                    <td>12</td>
+                    <td class="not-voted">Not Voted</td>
+                    <td><button class="view-btn">View</button></td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>AP56789</td>
+                    <td>Sita Devi</td>
+                    <td>14</td>
+                    <td class="voted">Voted</td>
+                    <td><button class="view-btn">View</button></td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>AP99875</td>
+                    <td>Mahesh</td>
+                    <td>12</td>
+                    <td class="not-voted">Not Voted</td>
+                    <td><button class="view-btn">View</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</body>
+</html>

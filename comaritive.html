@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Monitoring System</title>
+    <link rel="stylesheet" href="votestatics.css">
+</head>
+<body>
+
+<header>
+    <h1>Election Monitoring System - Data Analyst Dashboard</h1>
+</header>
+
+<nav class="menu">
+    <ul>
+        <li><a href="dataanalyst.css" class="active">Dashboard</a></li>
+        <li><a href="votestatics.html">Vote Statistics</a></li>
+        <li><a href="turnoutreportdata.html">Turnout Reports</a></li>
+        <li><a href="comaritive.html">Comparative Analysis</a></li>
+        <li><a href="prediction.html">Prediction Models</a></li>
+        <li><a href="downloadreport.html">Download Reports</a></li>
+        <li><a href="login.html" class="logout">Logout</a></li>
+    </ul>
+</nav>
+<main class="main-content">
+
+    <h2>Comparative Analysis</h2>
+    <p class="info-text">
+        Compare election performance across constituencies, parties, or elections.
+    </p>
+
+    <!-- Comparison Filters -->
+    <div class="filter-box">
+        <select id="compareType">
+            <option value="constituency">Constituency-wise</option>
+            <option value="party">Party-wise</option>
+        </select>
+
+        <button onclick="runComparison()">Compare</button>
+    </div>
+
+    <!-- Comparison Summary -->
+    <div class="stats-summary">
+        <div class="s-card">
+            <h3>Best Performer</h3>
+            <p id="bestPerformer">-</p>
+        </div>
+        <div class="s-card">
+            <h3>Lowest Performer</h3>
+            <p id="lowPerformer">-</p>
+        </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <table class="stats-table">
+        <thead>
+            <tr>
+                <th id="col1">Name</th>
+                <th>Total Votes</th>
+                <th>Turnout %</th>
+            </tr>
+        </thead>
+        <tbody id="compareTable">
+            <!-- Dynamic rows -->
+        </tbody>
+    </table>
+
+</main>
+<script>
+const constituencyData = [
+    { name: "Chennai Central", votes: 172000, turnout: 68.5 },
+    { name: "Madurai", votes: 121500, turnout: 65.2 },
+    { name: "Coimbatore", votes: 149000, turnout: 71.1 },
+    { name: "Trichy", votes: 102400, turnout: 60.0 }
+];
+
+const partyData = [
+    { name: "Party A", votes: 321000, turnout: 69.4 },
+    { name: "Party B", votes: 221500, turnout: 66.0 },
+    { name: "Party C", votes: 102400, turnout: 61.8 }
+];
+
+const tableBody = document.getElementById("compareTable");
+
+function runComparison() {
+    const type = document.getElementById("compareType").value;
+    const data = type === "party" ? partyData : constituencyData;
+
+    document.getElementById("col1").innerText =
+        type === "party" ? "Party" : "Constituency";
+
+    tableBody.innerHTML = "";
+
+    let best = data[0];
+    let low = data[0];
+
+    data.forEach(d => {
+        if (d.votes > best.votes) best = d;
+        if (d.votes < low.votes) low = d;
+
+        tableBody.innerHTML += `
+            <tr>
+                <td>${d.name}</td>
+                <td>${d.votes.toLocaleString()}</td>
+                <td>${d.turnout}%</td>
+            </tr>
+        `;
+    });
+
+    document.getElementById("bestPerformer").innerText = best.name;
+    document.getElementById("lowPerformer").innerText = low.name;
+}
+
+// Initial load
+runComparison();
+</script>
+

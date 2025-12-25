@@ -1,0 +1,113 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    /* Soft, professional off-white/light-grey background */
+    background: #fafafa; 
+}
+
+header {
+    /* Dark charcoal or near-black for a professional header */
+    background: #2c3e50; 
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px;
+    /* Match the body background for a clean look */
+    background: #f4f4f9; 
+}
+
+.btn {
+    margin: 10px;
+    padding: 12px 18px;
+    /* Professional primary action color (e.g., a deep blue) */
+    background: #3498db; 
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    border-radius: 5px;
+    transition: background 0.3s; /* Add transition for smoothness */
+}
+
+.btn:hover {
+    /* Slightly darker shade on hover for depth */
+    background: #2980b9; 
+    color: white; /* Keep text white for contrast */
+}
+
+.why-vote, .steps {
+    /* Clean white background for main content sections */
+    background: white; 
+    margin: 30px;
+    padding: 25px;
+    border-radius: 8px;
+    /* Add a subtle shadow for a raised, professional effect */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); 
+}
+
+footer {
+    /* Match the header color for consistency */
+    background: #2c3e50; 
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+#countdown {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 20px 0;
+    /* A serious, deep red for urgency/importance */
+    color: #c0392b; 
+}
+
+/* Navigation Menu */
+nav {
+    /* A medium-dark neutral grey */
+    background: #7f8c8d; 
+    padding: 10px 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    /* Clean hover state */
+    background: #ecf0f1; 
+    color: #2c3e50; /* Match header/footer text color */
+}
+
+/* Admin Login button special highlight */
+nav ul li a.admin-btn {
+    /* A less aggressive, professional yellow/orange accent */
+    background: #f39c12; 
+    color: #2c3e50;
+}
+
+nav ul li a.admin-btn:hover {
+    /* Slightly darker professional yellow/orange on hover */
+    background: #e67e22; 
+}
+

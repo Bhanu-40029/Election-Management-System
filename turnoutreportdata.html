@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Monitoring System</title>
+    <link rel="stylesheet" href="votestatics.css">
+</head>
+<body>
+
+<header>
+    <h1>Election Monitoring System - Data Analyst Dashboard</h1>
+</header>
+
+<nav class="menu">
+    <ul>
+        <li><a href="dataanalyst.css" class="active">Dashboard</a></li>
+        <li><a href="votestatics.html">Vote Statistics</a></li>
+        <li><a href="turnoutreportdata.html">Turnout Reports</a></li>
+        <li><a href="comaritive.html">Comparative Analysis</a></li>
+        <li><a href="prediction.html">Prediction Models</a></li>
+        <li><a href="downloadreport.html">Download Reports</a></li>
+        <li><a href="login.html" class="logout">Logout</a></li>
+    </ul>
+</nav>
+<main class="main-content">
+
+    <h2>Turnout Reports</h2>
+    <p class="info-text">
+        Analyze booth-wise and constituency-wise voter turnout data.
+    </p>
+
+    <!-- Filters -->
+    <div class="filter-box">
+        <select id="constituencyFilter">
+            <option value="All">All Constituencies</option>
+            <option value="Chennai Central">Chennai Central</option>
+            <option value="Madurai">Madurai</option>
+            <option value="Coimbatore">Coimbatore</option>
+            <option value="Trichy">Trichy</option>
+        </select>
+
+        <button onclick="filterTurnout()">Apply Filter</button>
+    </div>
+
+    <!-- Turnout Summary -->
+    <div class="stats-summary">
+        <div class="s-card">
+            <h3>Total Registered Voters</h3>
+            <p id="totalRegistered">0</p>
+        </div>
+        <div class="s-card">
+            <h3>Total Votes Cast</h3>
+            <p id="totalCast">0</p>
+        </div>
+        <div class="s-card">
+            <h3>Overall Turnout %</h3>
+            <p id="overallTurnout">0%</p>
+        </div>
+    </div>
+
+    <!-- Turnout Table -->
+    <table class="stats-table">
+        <thead>
+            <tr>
+                <th>Constituency</th>
+                <th>Booth No</th>
+                <th>Registered Voters</th>
+                <th>Votes Cast</th>
+                <th>Turnout %</th>
+            </tr>
+        </thead>
+        <tbody id="turnoutTable">
+            <!-- Dynamic rows -->
+        </tbody>
+    </table>
+
+</main>
+<script>
+const turnoutData = [
+    { constituency: "Chennai Central", booth: "12", registered: 1200, cast: 820 },
+    { constituency: "Chennai Central", booth: "13", registered: 1100, cast: 760 },
+    { constituency: "Madurai", booth: "21", registered: 1000, cast: 690 },
+    { constituency: "Coimbatore", booth: "31", registered: 1300, cast: 910 },
+    { constituency: "Trichy", booth: "41", registered: 900, cast: 540 }
+];
+
+const turnoutTable = document.getElementById("turnoutTable");
+
+function renderTurnout(data) {
+    turnoutTable.innerHTML = "";
+
+    let totalRegistered = 0;
+    let totalCast = 0;
+
+    data.forEach(t => {
+        const percent = ((t.cast / t.registered) * 100).toFixed(2);
+
+        totalRegistered += t.registered;
+        totalCast += t.cast;
+
+        turnoutTable.innerHTML += `
+            <tr>
+                <td>${t.constituency}</td>
+                <td>${t.booth}</td>
+                <td>${t.registered}</td>
+                <td>${t.cast}</td>
+                <td>${percent}%</td>
+            </tr>
+        `;
+    });
+
+    document.getElementById("totalRegistered").innerText =
+        totalRegistered.toLocaleString();
+
+    document.getElementById("totalCast").innerText =
+        totalCast.toLocaleString();
+
+    const overall = totalRegistered === 0 ? 0 :
+        ((totalCast / totalRegistered) * 100).toFixed(2);
+
+    document.getElementById("overallTurnout").innerText =
+        overall + "%";
+}
+
+function filterTurnout() {
+    const constituency =
+        document.getElementById("constituencyFilter").value;
+
+    const filtered =
+        constituency === "All"
+            ? turnoutData
+            : turnoutData.filter(t => t.constituency === constituency);
+
+    renderTurnout(filtered);
+}
+
+// Initial load
+renderTurnout(turnoutData);
+</script>

@@ -1,0 +1,108 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #FEF7EF;
+}
+
+header {
+    background: #2B1E12;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.search-section {
+    text-align: center;
+    margin: 25px;
+}
+
+.search-section input {
+    width: 60%;
+    padding: 12px;
+    font-size: 16px;
+    border:2px solid #E76A32;
+    border-radius: 6px;
+}
+
+.candidate-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 20px;
+}
+
+.candidate-card {
+    background: white;
+    width: 300px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.2);
+}
+
+.candidate-card h2 {
+    margin-top: 0;
+}
+
+.candidate-card button {
+    margin-top: 10px;
+    padding: 10px 16px;
+    background: #E76A32;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.candidate-card button:hover {
+    background: #cf5a28;
+}
+
+footer {
+    background: #2B1E12;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+}
+nav {
+    background: #f6c453; /* Warm Yellow */
+    padding: 12px 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: #2e2e2e; /* Charcoal text */
+    text-decoration: none;
+    padding: 10px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    background: #2e2e2e; /* Charcoal */
+    color: #f6c453; /* Warm Yellow */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Admin Login special highlight */
+nav ul li a.admin-btn {
+    background: #ff9f1c; /* Warm Amber */
+    color: #2e2e2e;
+    font-weight: 700;
+}
+
+nav ul li a.admin-btn:hover {
+    background: #e68e19; /* Darker Amber */
+}

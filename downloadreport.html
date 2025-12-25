@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Monitoring System</title>
+    <link rel="stylesheet" href="votestatics.css">
+</head>
+<body>
+
+<header>
+    <h1>Election Monitoring System - Data Analyst Dashboard</h1>
+</header>
+
+<nav class="menu">
+    <ul>
+        <li><a href="dataanalyst.css" class="active">Dashboard</a></li>
+        <li><a href="votestatics.html">Vote Statistics</a></li>
+        <li><a href="turnoutreportdata.html">Turnout Reports</a></li>
+        <li><a href="comaritive.html">Comparative Analysis</a></li>
+        <li><a href="prediction.html">Prediction Models</a></li>
+        <li><a href="downloadreport.html">Download Reports</a></li>
+        <li><a href="login.html" class="logout">Logout</a></li>
+    </ul>
+</nav>
+<main class="main-content">
+
+    <h2>Download Reports</h2>
+    <p class="info-text">
+        Generate and download election analysis reports for official use.
+    </p>
+
+    <!-- Report Selection -->
+    <div class="filter-box">
+        <select id="reportType">
+            <option value="">Select Report Type</option>
+            <option value="Vote Statistics">Vote Statistics Report</option>
+            <option value="Turnout Report">Turnout Report</option>
+            <option value="Comparative Analysis">Comparative Analysis Report</option>
+            <option value="Prediction Report">Prediction Report</option>
+        </select>
+
+        <select id="formatType">
+            <option value="">Select Format</option>
+            <option value="PDF">PDF</option>
+            <option value="CSV">CSV</option>
+            <option value="TXT">Text</option>
+        </select>
+
+        <button onclick="downloadReport()">Download</button>
+    </div>
+
+    <!-- Download History -->
+    <h3 style="margin-top:30px;">Downloaded Reports History</h3>
+
+    <table class="stats-table">
+        <thead>
+            <tr>
+                <th>Report Name</th>
+                <th>Format</th>
+                <th>Date & Time</th>
+            </tr>
+        </thead>
+        <tbody id="downloadTable">
+            <!-- Dynamic rows -->
+        </tbody>
+    </table>
+
+</main>
+<script>
+const downloadTable = document.getElementById("downloadTable");
+
+function downloadReport() {
+    const report = document.getElementById("reportType").value;
+    const format = document.getElementById("formatType").value;
+
+    if (report === "" || format === "") {
+        alert("Please select report type and format");
+        return;
+    }
+
+    const date = new Date().toLocaleString();
+
+    // Simulated download
+    alert(report + " downloaded successfully as " + format);
+
+    // Add to history table
+    downloadTable.innerHTML += `
+        <tr>
+            <td>${report}</td>
+            <td>${format}</td>
+            <td>${date}</td>
+        </tr>
+    `;
+}
+</script>

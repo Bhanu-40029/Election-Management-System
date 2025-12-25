@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Monitoring System</title>
+    <link rel="stylesheet" href="pollingissue.css">
+</head>
+<body>
+
+<header>
+    <h1> Election Monitoring System - Controller Dashboard</h1>
+</header>
+
+<nav class="menu">
+    <ul>
+        <li><a href="controller.html" class="active">Dashboard</a></li>
+        <li><a href="verifyvoter.html">Verify Voter</a></li>
+        <li><a href="updatebooth.html">Update Booth Status</a></li>
+        <li><a href="livevoterturnout.html">Live Voter Turnout</a></li>
+        <li><a href="pollingissue.html">Polling Day Issues</a></li>
+        <li><a href="login.html" class="logout">Logout</a></li>
+    </ul>
+</nav>
+<main class="main-content">
+
+    <h2>Polling Day Issues</h2>
+    <p class="info-text">
+        Report and track issues occurring at polling booths during election day.
+    </p>
+
+    <!-- Issue Reporting Form -->
+    <form class="issue-form" id="issueForm">
+        <input type="text" id="issueBooth" placeholder="Booth Number" required>
+
+        <select id="issueType" required>
+            <option value="">Select Issue Type</option>
+            <option value="EVM Malfunction">EVM Malfunction</option>
+            <option value="Late Opening">Late Opening</option>
+            <option value="Staff Missing">Staff Missing</option>
+            <option value="Long Queue">Long Queue</option>
+            <option value="Security Issue">Security Issue</option>
+        </select>
+
+        <select id="issueSeverity" required>
+            <option value="">Severity Level</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select>
+
+        <textarea id="issueDesc" placeholder="Describe the issue" required></textarea>
+
+        <button type="submit">Report Issue</button>
+    </form>
+
+    <!-- Issues Table -->
+    <table class="issue-table">
+        <thead>
+            <tr>
+                <th>Issue ID</th>
+                <th>Booth No</th>
+                <th>Type</th>
+                <th>Severity</th>
+                <th>Description</th>
+                <th>Reported Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="issueTable">
+            <!-- Dynamic rows -->
+        </tbody>
+    </table>
+
+</main>
+<script>
+let issues = [];
+let issueCounter = 1;
+
+const issueForm = document.getElementById("issueForm");
+const issueTable = document.getElementById("issueTable");
+
+issueForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const booth = issueBooth.value;
+    const type = issueType.value;
+    const severity = issueSeverity.value;
+    const desc = issueDesc.value;
+    const time = new Date().toLocaleTimeString();
+
+    issues.push({
+        id: "ISS" + issueCounter++,
+        booth,
+        type,
+        severity,
+        desc,
+        time,
+        status: "Reported"
+    });
+
+    renderIssues();
+    issueForm.reset();
+});
+
+function renderIssues() {
+    issueTable.innerHTML = "";
+    issues.forEach(i => {
+        issueTable.innerHTML += `
+            <tr>
+                <td>${i.id}</td>
+                <td>${i.booth}</td>
+                <td>${i.type}</td>
+                <td class="${i.severity.toLowerCase()}">${i.severity}</td>
+                <td>${i.desc}</td>
+                <td>${i.time}</td>
+                <td>${i.status}</td>
+            </tr>
+        `;
+    });
+}
+</script>

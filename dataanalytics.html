@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Monitoring System</title>
+    <link rel="stylesheet" href="dataanalytics.css">
+</head>
+<body>
+
+<header>
+    <h1> Election Monitoring System - Admin Dashboard</h1>
+</header>
+
+<nav class="menu">
+    <ul>
+        <li><a href="admindash.html" >Dashboard</a></li>
+        <li><a href="votermanagement.html">Voter Management</a></li>
+        <li><a href="candidatemaagement.html">Candidate Management</a></li>
+        <li><a href="boothmanagement.html">Booth Management</a></li>
+        <li><a href="dataanalytics.html" class="active">Data Analytics</a></li>
+        <li><a href="electionresult.html">Election Results</a></li>
+        <li><a href="complaints.html">Complaints</a></li>
+        <li><a href="login.html" class="logout">Logout</a></li>
+    </ul>
+</nav>
+<!-- ================= DATA ANALYTICS SECTION ================= -->
+<section id="dataAnalytics" class="data-analytics">
+
+    <h2>Election Data Analytics</h2>
+
+    <div class="analytics-cards">
+
+        <div class="a-card">
+            <h3>Total Voters</h3>
+            <p id="totalVoters">0</p>
+        </div>
+
+        <div class="a-card">
+            <h3>Total Votes Cast</h3>
+            <p id="votesCast">0</p>
+        </div>
+
+        <div class="a-card">
+            <h3>Voter Turnout %</h3>
+            <p id="turnout">0%</p>
+        </div>
+
+        <div class="a-card">
+            <h3>Top Constituency</h3>
+            <p id="topConstituency">N/A</p>
+        </div>
+
+    </div>
+
+    <div class="analytics-table">
+        <h3>Constituency-wise Turnout</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Constituency</th>
+                    <th>Total Voters</th>
+                    <th>Votes Cast</th>
+                    <th>Turnout %</th>
+                </tr>
+            </thead>
+            <tbody id="analyticsTable">
+                <!-- Dynamic rows -->
+            </tbody>
+        </table>
+    </div>
+
+</section>
+<script>
+/* ================= DATA ANALYTICS SCRIPT ================= */
+
+// Sample analytics data (demo)
+const analyticsData = [
+    { constituency: "Chennai Central", voters: 250000, votes: 172000 },
+    { constituency: "Madurai", voters: 180000, votes: 121500 },
+    { constituency: "Coimbatore", voters: 210000, votes: 149000 },
+    { constituency: "Trichy", voters: 160000, votes: 102400 }
+];
+
+const analyticsTable = document.getElementById("analyticsTable");
+
+// Calculate totals
+let totalVoters = 0;
+let totalVotes = 0;
+let topConstituency = "";
+let maxVotes = 0;
+
+analyticsData.forEach(item => {
+    totalVoters += item.voters;
+    totalVotes += item.votes;
+
+    if (item.votes > maxVotes) {
+        maxVotes = item.votes;
+        topConstituency = item.constituency;
+    }
+
+    const turnout = ((item.votes / item.voters) * 100).toFixed(2);
+
+    analyticsTable.innerHTML += `
+        <tr>
+            <td>${item.constituency}</td>
+            <td>${item.voters.toLocaleString()}</td>
+            <td>${item.votes.toLocaleString()}</td>
+            <td>${turnout}%</td>
+        </tr>
+    `;
+});
+
+// Update cards
+document.getElementById("totalVoters").innerText = totalVoters.toLocaleString();
+document.getElementById("votesCast").innerText = totalVotes.toLocaleString();
+document.getElementById("turnout").innerText =
+    ((totalVotes / totalVoters) * 100).toFixed(2) + "%";
+document.getElementById("topConstituency").innerText = topConstituency;
+</script>
+
+<footer>
+    <p>© 2025 Government Election Monitoring System | Admin Panel</p>
+</footer>
+
+</body>
+</html>

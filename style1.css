@@ -1,0 +1,253 @@
+/*body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background: #f9f7f6; 
+    line-height: 1.6;
+}
+
+header {
+    
+    background: #386641; 
+    color: white;
+    text-align: center;
+    padding: 25px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+}
+
+h1 {
+    font-size: 2.5em;
+    margin: 0;
+}
+
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: #f9f7f6; 
+}
+
+.hero h2 {
+    font-size: 1.8em;
+     color: #4a5759; 
+}
+
+.btn {
+    margin: 15px;
+    padding: 14px 24px;
+    background: #6a994e; 
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 30px;
+    transition: all 0.3s ease; 
+    letter-spacing: 0.5px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.btn:hover {
+      background: #5b8542; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+    transform: translateY(-1px);
+}
+
+.why-vote, .steps {
+    background: white; 
+    margin: 30px auto;
+    max-width: 900px;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); 
+}
+
+.why-vote h3, .steps h3 {
+     color: #6a994e; 
+       border-bottom: 2px solid #f9f7f6; 
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+footer {
+     background: #386641; 
+    color: white;
+    text-align: center;
+    padding: 20px 15px;
+    font-size: 0.9em;
+}
+
+#countdown {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 25px 0;
+     color: #993333; 
+    letter-spacing: 1px;
+}
+
+
+nav {
+     background: #a3b18a; 
+    padding: 12px 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 16px; 
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    background: white; 
+    color: #386641; 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+
+nav ul li a.admin-btn {
+      background: #ffc300; 
+    color: #386641;
+    font-weight: 700;
+}
+
+nav ul li a.admin-btn:hover {
+    background: #e5b000; 
+}*/
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background: #fdf7ef; /* Soft Cream */
+    line-height: 1.6;
+}
+
+header {
+    background: #2e2e2e; /* Deep Charcoal */
+    color: white;
+    text-align: center;
+    padding: 25px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    font-size: 2.5em;
+    margin: 0;
+}
+
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: #fdf7ef; /* Soft Cream */
+}
+
+.hero h2 {
+    font-size: 1.8em;
+    color: #4a4a4a; /* Dark Grey */
+}
+
+.btn {
+    margin: 15px;
+    padding: 14px 24px;
+    background: #e86a33; /* Sunset Orange */
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.btn:hover {
+    background: #c95c2e; /* Darkened Sunset Orange */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transform: translateY(-1px);
+}
+
+.why-vote, .steps {
+    background: white;
+    margin: 30px auto;
+    max-width: 900px;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.why-vote h3, .steps h3 {
+    color: #2f6f43; /* Forest Green */
+    border-bottom: 2px solid #fdf7ef;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+footer {
+    background: #2e2e2e; /* Deep Charcoal */
+    color: white;
+    text-align: center;
+    padding: 20px 15px;
+    font-size: 0.9em;
+}
+
+#countdown {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 25px 0;
+    color: #b30000; /* Crimson Red */
+    letter-spacing: 1px;
+}
+
+/* Navigation Menu */
+nav {
+    background: #f6c453; /* Warm Yellow */
+    padding: 12px 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: #2e2e2e; /* Charcoal text */
+    text-decoration: none;
+    padding: 10px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    background: #2e2e2e; /* Charcoal */
+    color: #f6c453; /* Warm Yellow */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Admin Login special highlight */
+nav ul li a.admin-btn {
+    background: #ff9f1c; /* Warm Amber */
+    color: #2e2e2e;
+    font-weight: 700;
+}
+
+nav ul li a.admin-btn:hover {
+    background: #e68e19; /* Darker Amber */
+}

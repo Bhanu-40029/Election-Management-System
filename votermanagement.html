@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Monitoring System</title>
+    <link rel="stylesheet" href="votermanagement.css">
+</head>
+<body>
+
+<header>
+    <h1> Election Monitoring System - Admin Dashboard</h1>
+</header>
+
+<nav class="menu">
+    <ul>
+        <li><a href="admindash.html" >Dashboard</a></li>
+        <li><a href="votermanagement.html" class="active">Voter Management</a></li>
+        <li><a href="candidatemaagement.html">Candidate Management</a></li>
+        <li><a href="boothmanagement.html">Booth Management</a></li>
+        <li><a href="dataanalytics.html">Data Analytics</a></li>
+        <li><a href="electionresult.html">Election Results</a></li>
+        <li><a href="complaints.html">Complaints</a></li>
+        <li><a href="login.html" class="logout">Logout</a></li>
+    </ul>
+</nav>
+
+  <!-- ================= VOTER MANAGEMENT SECTION ================= -->
+<section id="voterManagement" class="voter-management">
+
+    <h2>Voter Management</h2>
+
+    <!-- Add Voter Form -->
+    <div class="vm-form">
+        <h3>Add New Voter</h3>
+        <form id="voterForm">
+            <input type="text" id="vmName" placeholder="Voter Name" required>
+            <input type="text" id="vmId" placeholder="Voter ID" required>
+            <input type="number" id="vmAge" placeholder="Age" required>
+            <input type="text" id="vmBooth" placeholder="Booth No" required>
+            <button type="submit">Add Voter</button>
+        </form>
+    </div>
+
+    <!-- Search -->
+    <input type="text" id="vmSearch" placeholder="Search by Name or Voter ID">
+
+    <!-- Voter Table -->
+    <table class="vm-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Voter ID</th>
+                <th>Age</th>
+                <th>Booth</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="vmTableBody">
+            <!-- Dynamic rows -->
+        </tbody>
+    </table>
+
+</section>
+<script>
+let voters = [];
+
+const voterForm = document.getElementById("voterForm");
+const tableBody = document.getElementById("vmTableBody");
+const searchInput = document.getElementById("vmSearch");
+
+voterForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const voter = {
+        name: vmName.value,
+        id: vmId.value,
+        age: vmAge.value,
+        booth: vmBooth.value
+    };
+
+    voters.push(voter);
+    renderTable(voters);
+    voterForm.reset();
+});
+
+function renderTable(list) {
+    tableBody.innerHTML = "";
+    list.forEach((v, index) => {
+        tableBody.innerHTML += `
+            <tr>
+                <td>${v.name}</td>
+                <td>${v.id}</td>
+                <td>${v.age}</td>
+                <td>${v.booth}</td>
+                <td>
+                    <button class="vm-btn edit-btn" onclick="editVoter(${index})">Edit</button>
+                    <button class="vm-btn delete-btn" onclick="deleteVoter(${index})">Delete</button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+function deleteVoter(index) {
+    voters.splice(index, 1);
+    renderTable(voters);
+}
+
+function editVoter(index) {
+    voters[index].name = prompt("Edit Name", voters[index].name);
+    voters[index].id = prompt("Edit Voter ID", voters[index].id);
+    voters[index].age = prompt("Edit Age", voters[index].age);
+    voters[index].booth = prompt("Edit Booth", voters[index].booth);
+    renderTable(voters);
+}
+
+searchInput.addEventListener("keyup", function() {
+    const value = this.value.toLowerCase();
+    const filtered = voters.filter(v =>
+        v.name.toLowerCase().includes(value) ||
+        v.id.toLowerCase().includes(value)
+    );
+    renderTable(filtered);
+});
+</script>
+
+<footer>
+    <p>© 2025 Government Election Monitoring System | Admin Panel</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Monitoring System</title>
+    <link rel="stylesheet" href="complaints.css">
+</head>
+<body>
+
+<header>
+    <h1> Election Monitoring System - Admin Dashboard</h1>
+</header>
+
+<nav class="menu">
+    <ul>
+        <li><a href="admindash.html">Dashboard</a></li>
+        <li><a href="votermanagement.html">Voter Management</a></li>
+        <li><a href="candidatemaagement.html">Candidate Management</a></li>
+        <li><a href="boothmanagement.html">Booth Management</a></li>
+        <li><a href="dataanalytics.html">Data Analytics</a></li>
+        <li><a href="electionresult.html">Election Results</a></li>
+        <li><a href="complaints.html" class="active">Complaints</a></li>
+        <li><a href="login.html" class="logout">Logout</a></li>
+    </ul>
+</nav>
+<!-- ================= COMPLAINTS MANAGEMENT SECTION ================= -->
+<section id="complaints" class="complaints-section">
+
+    <h2>Complaints Management</h2>
+
+    <!-- Complaint Summary -->
+    <div class="complaint-summary">
+        <div class="c-card">
+            <h3>Total Complaints</h3>
+            <p id="totalComplaints">0</p>
+        </div>
+
+        <div class="c-card">
+            <h3>Pending</h3>
+            <p id="pendingComplaints">0</p>
+        </div>
+
+        <div class="c-card">
+            <h3>Resolved</h3>
+            <p id="resolvedComplaints">0</p>
+        </div>
+    </div>
+
+    <!-- Complaints Table -->
+    <table class="complaints-table">
+        <thead>
+            <tr>
+                <th>Complaint ID</th>
+                <th>Complainant</th>
+                <th>Issue</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="complaintsTableBody">
+            <!-- Dynamic rows -->
+        </tbody>
+    </table>
+
+</section>
+<script>
+/* ================= COMPLAINTS MANAGEMENT SCRIPT ================= */
+
+// Sample complaints data (demo)
+const complaintsData = [
+    {
+        id: "C101",
+        name: "Ramesh Kumar",
+        issue: "Booth opened late",
+        location: "Chennai Central",
+        status: "Pending"
+    },
+    {
+        id: "C102",
+        name: "Sita Devi",
+        issue: "Missing voter name",
+        location: "Madurai",
+        status: "Resolved"
+    },
+    {
+        id: "C103",
+        name: "Mahesh Rao",
+        issue: "Malfunctioning EVM",
+        location: "Coimbatore",
+        status: "Pending"
+    }
+];
+
+const complaintsTableBody = document.getElementById("complaintsTableBody");
+
+let pendingCount = 0;
+let resolvedCount = 0;
+
+// Render complaints
+complaintsData.forEach((c, index) => {
+    if (c.status === "Pending") pendingCount++;
+    else resolvedCount++;
+
+    complaintsTableBody.innerHTML += `
+        <tr>
+            <td>${c.id}</td>
+            <td>${c.name}</td>
+            <td>${c.issue}</td>
+            <td>${c.location}</td>
+            <td id="status-${index}">${c.status}</td>
+            <td>
+                <button class="resolve-btn"
+                    onclick="resolveComplaint(${index})"
+                    ${c.status === "Resolved" ? "disabled" : ""}>
+                    Resolve
+                </button>
+            </td>
+        </tr>
+    `;
+});
+
+// Update summary cards
+document.getElementById("totalComplaints").innerText =
+    complaintsData.length;
+document.getElementById("pendingComplaints").innerText =
+    pendingCount;
+document.getElementById("resolvedComplaints").innerText =
+    resolvedCount;
+
+// Resolve complaint
+function resolveComplaint(index) {
+    complaintsData[index].status = "Resolved";
+    document.getElementById(`status-${index}`).innerText = "Resolved";
+    event.target.disabled = true;
+
+    pendingCount--;
+    resolvedCount++;
+
+    document.getElementById("pendingComplaints").innerText =
+        pendingCount;
+    document.getElementById("resolvedComplaints").innerText =
+        resolvedCount;
+}
+</script>
+<footer>
+    <p>© 2025 Government Election Monitoring System | Admin Panel</p>
+</footer>
+
+</body>
+</html>

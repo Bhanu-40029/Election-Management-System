@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Monitoring System</title>
+    <link rel="stylesheet" href="votestatics.css">
+</head>
+<body>
+
+<header>
+    <h1>Election Monitoring System - Data Analyst Dashboard</h1>
+</header>
+
+<nav class="menu">
+    <ul>
+        <li><a href="dataanalyst.css" class="active">Dashboard</a></li>
+        <li><a href="votestatics.html">Vote Statistics</a></li>
+        <li><a href="turnoutreportdata.html">Turnout Reports</a></li>
+        <li><a href="comaritive.html">Comparative Analysis</a></li>
+        <li><a href="prediction.html">Prediction Models</a></li>
+        <li><a href="downloadreport.html">Download Reports</a></li>
+        <li><a href="login.html" class="logout">Logout</a></li>
+    </ul>
+</nav>
+<main class="main-content">
+
+    <h2>Prediction Models</h2>
+    <p class="info-text">
+        Predict possible election outcomes using historical trends and turnout data.
+    </p>
+
+    <!-- Prediction Controls -->
+    <div class="filter-box">
+        <select id="predictionType">
+            <option value="party">Party-wise Prediction</option>
+            <option value="constituency">Constituency-wise Prediction</option>
+        </select>
+
+        <button onclick="runPrediction()">Generate Prediction</button>
+    </div>
+
+    <!-- Prediction Summary -->
+    <div class="stats-summary">
+        <div class="s-card">
+            <h3>Likely Winner</h3>
+            <p id="predictedWinner">-</p>
+        </div>
+        <div class="s-card">
+            <h3>Winning Probability</h3>
+            <p id="winningProbability">-</p>
+        </div>
+    </div>
+
+    <!-- Prediction Table -->
+    <table class="stats-table">
+        <thead>
+            <tr>
+                <th id="predCol">Name</th>
+                <th>Predicted Votes</th>
+                <th>Win Probability</th>
+            </tr>
+        </thead>
+        <tbody id="predictionTable">
+            <!-- Dynamic rows -->
+        </tbody>
+    </table>
+
+    <p style="margin-top:15px;color:#666;font-size:14px;">
+        * Predictions are based on statistical trends and are not official results.
+    </p>
+
+</main>
+<script>
+const partyPredictionData = [
+    { name: "Party A", votes: 340000, probability: 62 },
+    { name: "Party B", votes: 260000, probability: 38 }
+];
+
+const constituencyPredictionData = [
+    { name: "Chennai Central", votes: 180000, probability: 65 },
+    { name: "Madurai", votes: 135000, probability: 58 },
+    { name: "Coimbatore", votes: 160000, probability: 61 }
+];
+
+const tableBody = document.getElementById("predictionTable");
+
+function runPrediction() {
+    const type = document.getElementById("predictionType").value;
+    const data = type === "party"
+        ? partyPredictionData
+        : constituencyPredictionData;
+
+    document.getElementById("predCol").innerText =
+        type === "party" ? "Party" : "Constituency";
+
+    tableBody.innerHTML = "";
+
+    let top = data[0];
+
+    data.forEach(d => {
+        if (d.probability > top.probability) top = d;
+
+        tableBody.innerHTML += `
+            <tr>
+                <td>${d.name}</td>
+                <td>${d.votes.toLocaleString()}</td>
+                <td>${d.probability}%</td>
+            </tr>
+        `;
+    });
+
+    document.getElementById("predictedWinner").innerText = top.name;
+    document.getElementById("winningProbability").innerText =
+        top.probability + "%";
+}
+
+// Initial load
+runPrediction();
+</script>
+

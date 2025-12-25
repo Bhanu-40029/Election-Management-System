@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Monitoring System</title>
+    <link rel="stylesheet" href="candidatemanagement.css">
+</head>
+<body>
+
+<header>
+    <h1> Election Monitoring System - Admin Dashboard</h1>
+</header>
+
+<nav class="menu">
+    <ul>
+        <li><a href="admindash.html" >Dashboard</a></li>
+        <li><a href="votermanagement.html">Voter Management</a></li>
+        <li><a href="candidatemaagement.html" class="active">Candidate Management</a></li>
+        <li><a href="boothmanagement.html">Booth Management</a></li>
+        <li><a href="dataanalytics.html">Data Analytics</a></li>
+        <li><a href="electionresult.html">Election Results</a></li>
+        <li><a href="complaints.html">Complaints</a></li>
+        <li><a href="login.html" class="logout">Logout</a></li>
+    </ul>
+</nav>
+<!-- ================= CANDIDATE MANAGEMENT SECTION ================= -->
+<section id="candidateManagement" class="candidate-management">
+
+    <h2>Candidate Management</h2>
+
+    <!-- Add Candidate Form -->
+    <div class="cm-form">
+        <h3>Add New Candidate</h3>
+        <form id="candidateForm">
+            <input type="text" id="cmName" placeholder="Candidate Name" required>
+            <input type="text" id="cmParty" placeholder="Party Name" required>
+            <input type="text" id="cmConstituency" placeholder="Constituency" required>
+            <button type="submit">Add Candidate</button>
+        </form>
+    </div>
+
+    <!-- Search -->
+    <input type="text" id="cmSearch" placeholder="Search by Name or Party">
+
+    <!-- Candidate Table -->
+    <table class="cm-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Party</th>
+                <th>Constituency</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="cmTableBody">
+            <!-- Dynamic rows -->
+        </tbody>
+    </table>
+
+</section>
+<script>
+let candidates = [];
+
+const candidateForm = document.getElementById("candidateForm");
+const cmTableBody = document.getElementById("cmTableBody");
+const cmSearch = document.getElementById("cmSearch");
+
+candidateForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const candidate = {
+        name: cmName.value,
+        party: cmParty.value,
+        constituency: cmConstituency.value
+    };
+
+    candidates.push(candidate);
+    renderCandidates(candidates);
+    candidateForm.reset();
+});
+
+function renderCandidates(list) {
+    cmTableBody.innerHTML = "";
+    list.forEach((c, index) => {
+        cmTableBody.innerHTML += `
+            <tr>
+                <td>${c.name}</td>
+                <td>${c.party}</td>
+                <td>${c.constituency}</td>
+                <td>
+                    <button class="cm-btn cm-edit" onclick="editCandidate(${index})">Edit</button>
+                    <button class="cm-btn cm-delete" onclick="deleteCandidate(${index})">Delete</button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+function deleteCandidate(index) {
+    candidates.splice(index, 1);
+    renderCandidates(candidates);
+}
+
+function editCandidate(index) {
+    candidates[index].name = prompt("Edit Name", candidates[index].name);
+    candidates[index].party = prompt("Edit Party", candidates[index].party);
+    candidates[index].constituency = prompt("Edit Constituency", candidates[index].constituency);
+    renderCandidates(candidates);
+}
+
+cmSearch.addEventListener("keyup", function() {
+    const value = this.value.toLowerCase();
+    const filtered = candidates.filter(c =>
+        c.name.toLowerCase().includes(value) ||
+        c.party.toLowerCase().includes(value)
+    );
+    renderCandidates(filtered);
+});
+</script>
+
+<footer>
+    <p>© 2025 Government Election Monitoring System | Admin Panel</p>
+</footer>
+
+</body>
+</html>
+

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Monitoring System</title>
+    <link rel="stylesheet" href="updatebooth.css">
+</head>
+<body>
+
+<header>
+    <h1> Election Monitoring System - Controller Dashboard</h1>
+</header>
+
+<nav class="menu">
+    <ul>
+        <li><a href="controller.html" class="active">Dashboard</a></li>
+        <li><a href="verifyvoter.html">Verify Voter</a></li>
+        <li><a href="updatebooth.html">Update Booth Status</a></li>
+        <li><a href="livevoterturnout.html">Live Voter Turnout</a></li>
+        <li><a href="pollingissue.html">Polling Day Issues</a></li>
+        <li><a href="login.html" class="logout">Logout</a></li>
+    </ul>
+</nav>
+<main class="main-content">
+
+    <h2>Update Booth Status</h2>
+    <p class="info-text">
+        Update real-time polling booth status and report readiness.
+    </p>
+
+    <!-- Booth Status Form -->
+    <form class="booth-form" id="boothStatusForm">
+        <input type="text" id="boothNo" placeholder="Booth Number" required>
+
+        <select id="boothStatus" required>
+            <option value="">Select Booth Status</option>
+            <option value="Open">Open</option>
+            <option value="Closed">Closed</option>
+            <option value="Delayed">Delayed</option>
+        </select>
+
+        <select id="evmStatus" required>
+            <option value="">EVM Status</option>
+            <option value="Ready">Ready</option>
+            <option value="Not Ready">Not Ready</option>
+        </select>
+
+        <button type="submit">Update Status</button>
+    </form>
+
+    <!-- Booth Status Table -->
+    <table class="booth-table">
+        <thead>
+            <tr>
+                <th>Booth No</th>
+                <th>Booth Status</th>
+                <th>EVM Status</th>
+                <th>Last Updated</th>
+            </tr>
+        </thead>
+        <tbody id="boothTable">
+            <!-- Dynamic rows -->
+        </tbody>
+    </table>
+
+</main>
+<script>
+let boothStatuses = [];
+
+const boothForm = document.getElementById("boothStatusForm");
+const boothTable = document.getElementById("boothTable");
+
+boothForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const boothNo = document.getElementById("boothNo").value;
+    const status = document.getElementById("boothStatus").value;
+    const evm = document.getElementById("evmStatus").value;
+    const time = new Date().toLocaleTimeString();
+
+    boothStatuses.push({
+        boothNo,
+        status,
+        evm,
+        time
+    });
+
+    renderBooths();
+    boothForm.reset();
+});
+
+function renderBooths() {
+    boothTable.innerHTML = "";
+    boothStatuses.forEach(b => {
+        boothTable.innerHTML += `
+            <tr>
+                <td>${b.boothNo}</td>
+                <td>${b.status}</td>
+                <td>${b.evm}</td>
+                <td>${b.time}</td>
+            </tr>
+        `;
+    });
+}
+</script>
+

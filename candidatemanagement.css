@@ -1,0 +1,145 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff9f0;
+}
+
+header {
+    background:  #2f2f2f;
+    color: #ffffff;
+    padding: 16px;
+    text-align: center;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+/* Menu */
+nav.menu {
+     display: flex;
+  justify-content: center; 
+    background: #f6c85f;
+}
+
+nav.menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    overflow-x: auto;
+}
+
+nav.menu ul li {
+    border-right: 1px solid #E76A32;
+}
+
+nav.menu ul li a {
+    color:  #333333;
+    padding: 14px 20px;
+    display: inline-block;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav.menu ul li a:hover,
+nav.menu ul li a.active {
+    background: #2f2f2f;
+    color: #ffffff;
+}
+
+.logout {
+    background: #f47c2c !important;
+    color: #ffffff;
+}
+footer {
+    text-align: center;
+    padding: 18px;
+    background: #2f2f2f;
+    color:  #ffffff;
+    margin-top: 20px;
+}
+/* ================= CANDIDATE MANAGEMENT ================= */
+
+.candidate-management {
+    background: #ffffff;
+    margin: 30px;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.12);
+}
+
+.candidate-management h2 {
+    color:  #2f2f2f;
+    margin-bottom: 15px;
+}
+
+.cm-form {
+    margin-bottom: 20px;
+}
+
+.cm-form input {
+    padding: 10px;
+    margin: 5px;
+    width: 220px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.cm-form button {
+    padding: 10px 18px;
+    background:  #f47c2c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.cm-form button:hover {
+    background:  #e56f23;
+}
+
+#cmSearch {
+    padding: 10px;
+    width: 320px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #aaa;
+}
+
+.cm-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cm-table th {
+    background:  #2f2f2f;
+    color: white;
+    padding: 12px;
+}
+
+.cm-table td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.cm-table tr:hover {
+    background: #eef3ff;
+}
+
+.cm-btn {
+    padding: 6px 12px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.cm-edit {
+    background:  #f6c85f;
+    color: #333333;
+}
+
+.cm-delete {
+    background: #f47c2c;
+    color: #ffffff;
+}

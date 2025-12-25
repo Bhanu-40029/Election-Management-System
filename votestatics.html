@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Monitoring System</title>
+    <link rel="stylesheet" href="votestatics.css">
+</head>
+<body>
+
+<header>
+    <h1>Election Monitoring System - Data Analyst Dashboard</h1>
+</header>
+
+<nav class="menu">
+    <ul>
+        <li><a href="dataanalyst.css" class="active">Dashboard</a></li>
+        <li><a href="votestatics.html">Vote Statistics</a></li>
+        <li><a href="turnoutreportdata.html">Turnout Reports</a></li>
+        <li><a href="comaritive.html">Comparative Analysis</a></li>
+        <li><a href="prediction.html">Prediction Models</a></li>
+        <li><a href="downloadreport.html">Download Reports</a></li>
+        <li><a href="login.html" class="logout">Logout</a></li>
+    </ul>
+</nav>
+<main class="main-content">
+
+    <h2>Vote Statistics</h2>
+    <p class="info-text">
+        Analyze constituency-wise and party-wise vote distribution.
+    </p>
+
+    <!-- Filters -->
+    <div class="filter-box">
+        <select id="partyFilter">
+            <option value="All">All Parties</option>
+            <option value="Party A">Party A</option>
+            <option value="Party B">Party B</option>
+            <option value="Party C">Party C</option>
+        </select>
+
+        <input type="text" id="searchConstituency" placeholder="Search Constituency">
+        <button onclick="filterVotes()">Apply</button>
+    </div>
+
+    <!-- Statistics Summary -->
+    <div class="stats-summary">
+        <div class="s-card">
+            <h3>Total Votes</h3>
+            <p id="totalVotes">0</p>
+        </div>
+        <div class="s-card">
+            <h3>Top Party</h3>
+            <p id="topParty">-</p>
+        </div>
+    </div>
+
+    <!-- Vote Statistics Table -->
+    <table class="stats-table">
+        <thead>
+            <tr>
+                <th>Constituency</th>
+                <th>Candidate</th>
+                <th>Party</th>
+                <th>Votes</th>
+            </tr>
+        </thead>
+        <tbody id="voteTable">
+            <!-- Dynamic rows -->
+        </tbody>
+    </table>
+    <script>
+const voteData = [
+    { constituency: "Chennai Central", candidate: "Ramesh", party: "Party A", votes: 172000 },
+    { constituency: "Madurai", candidate: "Suresh", party: "Party B", votes: 121500 },
+    { constituency: "Coimbatore", candidate: "Anitha", party: "Party A", votes: 149000 },
+    { constituency: "Trichy", candidate: "Karthik", party: "Party C", votes: 102400 }
+];
+
+const tableBody = document.getElementById("voteTable");
+
+function renderVotes(data) {
+    tableBody.innerHTML = "";
+    let total = 0;
+    let partyCount = {};
+
+    data.forEach(v => {
+        total += v.votes;
+        partyCount[v.party] = (partyCount[v.party] || 0) + v.votes;
+
+        tableBody.innerHTML += `
+            <tr>
+                <td>${v.constituency}</td>
+                <td>${v.candidate}</td>
+                <td>${v.party}</td>
+                <td>${v.votes.toLocaleString()}</td>
+            </tr>
+        `;
+    });
+
+    document.getElementById("totalVotes").innerText = total.toLocaleString();
+
+    let topParty = Object.keys(partyCount).reduce((a, b) =>
+        partyCount[a] > partyCount[b] ? a : b
+    );
+
+    document.getElementById("topParty").innerText = topParty;
+}
+
+function filterVotes() {
+    const party = document.getElementById("partyFilter").value;
+    const search = document.getElementById("searchConstituency").value.toLowerCase();
+
+    const filtered = voteData.filter(v =>
+        (party === "All" || v.party === party) &&
+        v.constituency.toLowerCase().includes(search)
+    );
+
+    renderVotes(filtered);
+}
+
+// Initial load
+renderVotes(voteData);
+</script>
+</main>

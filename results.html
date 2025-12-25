@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Results</title>
+    <link rel="stylesheet" href="results.css">
+</head>
+<body>
+       <!-- Top Header -->
+    <header>
+        <h1> Government of India — Election Monitering System</h1>
+    </header>
+    <!-- menu -->
+         <nav>
+        <ul>
+            <li><a href="index.html" >Home</a></li>
+            <li><a href="boothfinder.html">Booth Finder</a></li>
+            <li><a href="candidate.html">Candidate Info</a></li>
+            <li><a href="results.html" class="active">Results</a></li>
+            <li><a href="login.html" class="admin-btn">Login</a></li>
+            <li><a href="signup.html" class="admin-btn" class="active">SignUp</a></li>
+        </ul>
+    </nav>
+
+    <!-- Results Section -->
+    <section class="results-container">
+        <h2> Election Results — Live Updates</h2>
+        <p>Select a constituency to view election results:</p>
+
+        <select id="constituencySelect">
+            <option value="">-- Select Constituency --</option>
+            <option value="Vijayawada Central">Vijayawada Central</option>
+            <option value="Guntur West">Guntur West</option>
+            <option value="Ongole Urban">Ongole Urban</option>
+        </select>
+
+        <button id="viewBtn">View Result</button>
+
+        <div id="resultDisplay"></div>
+    </section>
+     <footer>
+        <p>© Government Election Monitoring System</p>
+    </footer>
+
+    <!-- Link external JS -->
+    <script src="results.js"></script>
+
+</body>
+</html>

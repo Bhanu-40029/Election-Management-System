@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Monitoring System</title>
+    <link rel="stylesheet" href="electionresult.css">
+</head>
+<body>
+
+<header>
+    <h1> Election Monitoring System - Admin Dashboard</h1>
+</header>
+
+<nav class="menu">
+    <ul>
+        <li><a href="admindash.html" >Dashboard</a></li>
+        <li><a href="votermanagement.html" >Voter Management</a></li>
+        <li><a href="candidatemaagement.html">Candidate Management</a></li>
+        <li><a href="boothmanagement.html">Booth Management</a></li>
+        <li><a href="dataanalytics.html">Data Analytics</a></li>
+        <li><a href="electionresult.html" class="active">Election Results</a></li>
+        <li><a href="complaints.html">Complaints</a></li>
+        <li><a href="login.html" class="logout">Logout</a></li>
+    </ul>
+</nav>
+<!-- ================= ELECTION RESULTS SECTION ================= -->
+<section id="electionResults" class="election-results">
+
+    <h2>Election Results</h2>
+
+    <!-- Result Summary Cards -->
+    <div class="results-cards">
+        <div class="r-card">
+            <h3>Total Constituencies</h3>
+            <p id="totalConstituencies">0</p>
+        </div>
+
+        <div class="r-card">
+            <h3>Total Votes Polled</h3>
+            <p id="totalVotesPolled">0</p>
+        </div>
+
+        <div class="r-card">
+            <h3>Leading Party</h3>
+            <p id="leadingParty">N/A</p>
+        </div>
+    </div>
+
+    <!-- Results Table -->
+    <div class="results-table">
+        <h3>Constituency-wise Results</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Constituency</th>
+                    <th>Winning Candidate</th>
+                    <th>Party</th>
+                    <th>Votes Secured</th>
+                    <th>Margin</th>
+                </tr>
+            </thead>
+            <tbody id="resultsTableBody">
+                <!-- Dynamic rows -->
+            </tbody>
+        </table>
+    </div>
+
+</section>
+<script>
+/* ================= ELECTION RESULTS SCRIPT ================= */
+
+// Sample election result data (demo)
+const electionResultsData = [
+    {
+        constituency: "Chennai Central",
+        candidate: "Ramesh Kumar",
+        party: "ABC Party",
+        votes: 172000,
+        margin: 18500
+    },
+    {
+        constituency: "Madurai",
+        candidate: "Suresh Rao",
+        party: "XYZ Party",
+        votes: 121500,
+        margin: 12400
+    },
+    {
+        constituency: "Coimbatore",
+        candidate: "Anitha Devi",
+        party: "ABC Party",
+        votes: 149000,
+        margin: 16750
+    },
+    {
+        constituency: "Trichy",
+        candidate: "Karthik Selvan",
+        party: "LMN Party",
+        votes: 102400,
+        margin: 9800
+    }
+];
+
+const resultsTableBody = document.getElementById("resultsTableBody");
+
+let totalVotesPolled = 0;
+let partyCount = {};
+let leadingParty = "";
+
+// Fill table & calculate stats
+electionResultsData.forEach(result => {
+    totalVotesPolled += result.votes;
+
+    partyCount[result.party] = (partyCount[result.party] || 0) + 1;
+
+    resultsTableBody.innerHTML += `
+        <tr>
+            <td>${result.constituency}</td>
+            <td>${result.candidate}</td>
+            <td>${result.party}</td>
+            <td>${result.votes.toLocaleString()}</td>
+            <td>${result.margin.toLocaleString()}</td>
+        </tr>
+    `;
+});
+
+// Find leading party
+let maxWins = 0;
+for (let party in partyCount) {
+    if (partyCount[party] > maxWins) {
+        maxWins = partyCount[party];
+        leadingParty = party;
+    }
+}
+
+// Update cards
+document.getElementById("totalConstituencies").innerText =
+    electionResultsData.length;
+
+document.getElementById("totalVotesPolled").innerText =
+    totalVotesPolled.toLocaleString();
+
+document.getElementById("leadingParty").innerText = leadingParty;
+</script>
+
+
+<footer>
+    <p>© 2025 Government Election Monitoring System | Admin Panel</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Monitering System</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+     <!-- Top Header -->
+    <header>
+        <h1> Government of India - Election Monitering System</h1>
+    </header>
+    <!-- menu -->
+         <nav>
+        <ul>
+            <li><a href="index.html" >Home</a></li>
+            <li><a href="boothfinder.html">Booth Finder</a></li>
+            <li><a href="candidate.html">Candidate Info</a></li>
+            <li><a href="results.html">Results</a></li>
+            <li><a href="login.html" class="admin-btn" class="active">Login</a></li>
+            <li><a href="signup.html" class="admin-btn" class="active">SignUp</a></li>
+        </ul>
+    </nav>
+    <div class="login-container">
+        <h2>Login to Continue</h2>
+
+        <form id="loginForm">
+
+            <label for="role">Select Role</label>
+            <select id="role" required>
+                <option value="">-- Select --</option>
+                <option value="admin">Admin</option>
+                <option value="controller">Election Controller / Observer</option>
+                <option value="analyst">Data Analyst</option>
+            </select>
+
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="note">For security reasons, sharing login details is strictly prohibited.</p>
+    </div>
+
+    <footer>
+        <p>@ 2025 Government Election Monitoring System</p>
+    </footer>
+
+<script src="login.js"></script>
+</body>
+</html>
