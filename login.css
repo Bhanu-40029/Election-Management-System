@@ -253,4 +253,7 @@ nav ul li a.admin-btn:hover {
     margin-top: 10px;
     color: #2B1E12;
 }
+a{
+    text-decoration: none;
+}
 
